@@ -1,0 +1,19 @@
+{
+    "python-envs.defaultEnvManager": "ms-python.python:venv",
+    "files.exclude": {
+        "**/.venv": true,
+        "**/node_modules": true,
+        "**/.pytest_cache": true,
+        "**/__pycache__": true,
+        "**/dist": true,
+        "**/*.tsbuildinfo": true,
+        "smartdocs_challenge-master": true
+    },
+    "python-envs.pythonProjects": [
+        {
+            "path": "backend",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        }
+    ]
+}

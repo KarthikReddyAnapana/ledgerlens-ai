@@ -1,0 +1,14 @@
+# Dependencies, generated output, local secrets and Python caches are not source files.
+node_modules/
+dist/
+.vercel/
+# Keep local credentials out of commits; only the placeholder template is tracked.
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+# Python environment and test/runtime caches are reproducible local artifacts.
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]

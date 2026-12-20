@@ -1,0 +1,30 @@
+{
+  "name": "ledgerlens-ai",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config frontend/vite.config.ts frontend",
+    "dev:backend": "python -m uvicorn backend.app.main:app --reload --port 8000 --env-file .env.local",
+    "build": "tsc -p tsconfig.json && vite build --config frontend/vite.config.ts frontend",
+    "preview": "vite preview --config frontend/vite.config.ts frontend",
+    "test": "node scripts/run-vitest.mjs run --config vitest.config.ts",
+    "test:watch": "node scripts/run-vitest.mjs --config vitest.config.ts"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^4.10.38",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tesseract.js": "^6.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^5.1.2"
+  }
+}

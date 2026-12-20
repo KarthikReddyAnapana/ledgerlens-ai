@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "ledgerlens": {
+      "type": "stdio",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "backend.app.mcp_server"],
+      "cwd": "${workspaceFolder}"
+    }
+  }
+}

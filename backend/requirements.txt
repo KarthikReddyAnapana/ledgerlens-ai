@@ -1,0 +1,15 @@
+# Runtime API, validation, HTTP, local/hosted RAG and test dependencies for FastAPI.
+fastapi>=0.115
+uvicorn[standard]>=0.34
+httpx>=0.28
+pydantic>=2.10
+python-multipart>=0.0.20
+pytest>=8.3
+langchain-core>=0.3,<2
+langchain-ollama>=0.3,<2
+langchain-text-splitters>=0.3,<2
+langgraph>=0.4,<2
+chromadb>=1.0,<2
+langsmith>=0.3,<1
+ollama>=0.6,<1
+mcp>=1.0,<2
