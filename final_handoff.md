@@ -2,9 +2,9 @@
 
 ## Readiness
 
-LedgerLens AI is ready to hand off as a **local-demo prototype**. A hosted
-deployment has not been verified. The Vercel frontend still needs a separately
-hosted FastAPI backend and API routing.
+LedgerLens AI is a **demo prototype**. The Render FastAPI service is deployed
+and its `/health` endpoint returned an `ok` status. The Vercel frontend still
+needs to be deployed and verified end to end through its API rewrite.
 
 The latest recorded checks passed: the frontend build and 18 frontend tests,
 and 27 backend tests. The sticky header change passed the build, but was not
@@ -57,15 +57,15 @@ approval. AI results must be checked by a person.
    Render unless you separately provision and configure a reachable Ollama
    service.
 
-5. Create the service and wait for the first build/deploy to finish. Copy its
-   public URL, then open `https://YOUR-SERVICE.onrender.com/health`. Continue
-   only after it returns `{"status":"ok","service":"ledgerlens-ai"}`.
+5. Create the service and wait for the first build/deploy to finish. The current
+   service URL is `https://ledgerlens-ai-karthik.onrender.com`; its health
+   endpoint returned `{"status":"ok","service":"ledgerlens-ai"}`.
 
 ## 3. Connect Vercel to Render
 
-1. Replace the placeholder backend hostname in [vercel.json](./vercel.json)
-   with the Render URL from step 2. Keep the `/api/:path*` suffix so versioned
-   API paths are forwarded:
+1. [vercel.json](./vercel.json) now rewrites `/api/:path*` to the Render URL
+   from step 2. If the backend hostname changes, update the destination and
+   push that change:
 
 ```json
 {
@@ -74,13 +74,13 @@ approval. AI results must be checked by a person.
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://YOUR-SERVICE.onrender.com/api/:path*"
+      "destination": "https://ledgerlens-ai-karthik.onrender.com/api/:path*"
     }
   ]
 }
 ```
 
-2. Commit and push that routing change. In Vercel, import the same GitHub
+2. Push the routing configuration if it has not already been pushed. In Vercel, import the same GitHub
    repository and set **Root Directory** to the same project folder used by
    Render (the directory containing `package.json`; not `frontend`). Set the
    build command to `npm run build` and output directory to `frontend/dist`.
@@ -89,9 +89,8 @@ approval. AI results must be checked by a person.
    `/api/...` requests proxy to Render; the frontend and API therefore use the
    same browser origin.
 
-The rewrite is necessary: the checked-in Vercel configuration initially builds
-only the frontend and does **not** connect it to FastAPI. The Render API key
-belongs only in Render's environment, never in Vercel.
+The rewrite connects browser `/api/...` requests to FastAPI. The Render API
+key belongs only in Render's environment, never in Vercel.
 
 ## 4. Test the hosted demo
 
@@ -109,7 +108,8 @@ belongs only in Render's environment, never in Vercel.
 
 ## Limits and safety
 
-- This deployment path has not yet been tested for this application.
+- Render health has been checked; a complete Vercel-to-Render workflow and
+  hosted invoice test are still pending.
 - Render Free can sleep after inactivity, making the first request slow or
   causing a timeout. The RAG dependencies may require substantial resources;
   verify the actual deployment.
